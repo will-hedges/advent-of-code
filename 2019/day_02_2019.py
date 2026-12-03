@@ -9,15 +9,13 @@ def main():
     with open("input.txt", "r") as infile:
         instructions = [int(n) for n in infile.read().split(",")]
 
-    ic = Intcode_Computer(instructions)
+    ic1 = Intcode_Computer(instructions)
+    ic1.run_instructions()
+    print(ic1.intcode_output)  # 6087827
 
-    ic.run_instructions()
-    part_one = ic.intcode_output
-    print(part_one)
-
-    ic.find_noun_and_verb_that_output(19690720)
-    part_two = 100 * ic.noun + ic.verb
-    print(part_two)
+    ic2 = Intcode_Computer(instructions)
+    ic2.find_noun_and_verb_that_output(19690720)
+    print(100 * ic2.noun + ic2.verb)  # 5379
 
     return
 

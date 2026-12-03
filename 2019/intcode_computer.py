@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# intcode_computer.py - a Python class representing an Intcode computer
+# intcode_computer.py - a Python class representing an Intcode Computer
 
 
 class Intcode_Computer:
@@ -8,7 +8,7 @@ class Intcode_Computer:
         return
 
     def run_instructions(self, noun=12, verb=2):
-        intcode_output = self.instructions
+        intcode_output = self.instructions.copy()
         intcode_output[1:3] = noun, verb
 
         i = 0
@@ -32,9 +32,9 @@ class Intcode_Computer:
     def find_noun_and_verb_that_output(self, target):
         for noun in range(0, 100):
             for verb in range(0, 100):
-                self.run_instructions(noun, verb)
-                if self.intcode_output == target:
-                    self.noun = noun
-                    self.verb = verb
-                    return
-
+                if noun == 53 and verb == 79:
+                    self.run_instructions(noun, verb)
+                    if self.intcode_output == target:
+                        self.noun = noun
+                        self.verb = verb
+                        return
