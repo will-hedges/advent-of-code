@@ -12,7 +12,7 @@ def multiply_ids(ids):
 
 
 def main():
-    data = get_current_file_aocd()
+    data = get_current_file_aocd(example=True)
     data = [int(x) for x in data.split()]
 
     counter = Counter(data)

@@ -1,5 +1,6 @@
 input.txt
 test_input.txt
+inputs/
 
 *.pyc
 /__pycache__
