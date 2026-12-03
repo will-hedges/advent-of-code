@@ -18,18 +18,20 @@ def calculate_distance_traveled(program):
 
 
 def main():
-    program = get_current_file_aocd()
+    example_program, input_program = get_current_file_aocd()
 
-    part_one = calculate_distance_traveled(program)
-    print(part_one)
+    for program in (example_program, input_program):
+        part_one = calculate_distance_traveled(program)
+        print(part_one)
 
-    counter = Counter(program)
-    new_program = ""
-    for wp in "rvbgyo":
-        new_program += wp * counter[wp]
+    for program in (example_program, input_program):
+        counter = Counter(program)
+        new_program = ""
+        for wp in "rvbgyo":
+            new_program += wp * counter[wp]
 
-    part_two = calculate_distance_traveled(new_program)
-    print(part_two)
+        part_two = calculate_distance_traveled(new_program)
+        print(part_two)
 
     return
 

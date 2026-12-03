@@ -7,7 +7,7 @@ from pathlib import Path
 from aocd.models import Puzzle
 
 
-def get_current_file_aocd(example=False):
+def get_current_file_aocd():
     frame = inspect.currentframe()
     fp = Path(frame.f_back.f_globals["__file__"])
 
@@ -26,24 +26,20 @@ def get_current_file_aocd(example=False):
 
     # this block looks for previously cached puzzle inputs, otherwise will
     # download them
-    if example:
-        try:
-            with open(example_fp, "r") as infile:
-                data = infile.read()
-        except FileNotFoundError:
-            puzzle = Puzzle(year=year, day=day)
-            data = puzzle.examples[0].input_data
-            with open(example_fp, "w") as outfile:
-                outfile.write(data)
+    try:
+        with open(example_fp, "r") as example_file:
+            example_data = example_file.read()
+        with open(input_fp, "r") as input_file:
+            input_data = input_file.read()
 
-    else:
-        try:
-            with open(input_fp, "r") as infile:
-                data = infile.read()
-        except FileNotFoundError:
-            puzzle = Puzzle(year=year, day=day)
-            data = puzzle.input_data
-            with open(input_fp, "w") as outfile:
-                outfile.write(data)
+    except FileNotFoundError:
+        puzzle = Puzzle(year=year, day=day)
+        example_data = puzzle.examples[0].input_data
+        input_data = puzzle.input_data
 
-    return data
+        with open(example_fp, "w") as examplefile:
+            examplefile.write(example_data)
+        with open(input_fp, "w") as datafile:
+            datafile.write(input_data)
+
+    return (example_data, input_data)

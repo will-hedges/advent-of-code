@@ -12,18 +12,20 @@ def multiply_ids(ids):
 
 
 def main():
-    data = get_current_file_aocd(example=True)
-    data = [int(x) for x in data.split()]
+    example_data, input_data = get_current_file_aocd()
+    example_data = [int(x) for x in example_data.split()]
+    input_data = [int(x) for x in input_data.split()]
 
-    counter = Counter(data)
+    for dataset in (example_data, input_data):
+        counter = Counter(dataset)
 
-    part_one = counter.most_common(3)
-    part_one = multiply_ids(part_one)
-    print(part_one)
+        part_one = counter.most_common(3)
+        part_one = multiply_ids(part_one)
+        print(part_one)
 
-    part_two = counter.most_common()[-3:]
-    part_two = multiply_ids(part_two)
-    print(part_two)
+        part_two = counter.most_common()[-3:]
+        part_two = multiply_ids(part_two)
+        print(part_two)
 
     return
 
