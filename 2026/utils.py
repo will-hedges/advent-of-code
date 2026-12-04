@@ -22,7 +22,7 @@ def get_current_file_aocd():
     # go ahead and get all the different file paths we need
     base_fp = inputs_dir / f"day_{str(day).zfill(2)}_{year}"
     example_fp = base_fp.with_name(base_fp.name + "_example.txt")
-    input_fp = base_fp.with_suffix(".txt")
+    input_fp = base_fp.with_name(base_fp.name + "_input.txt")
 
     # this block looks for previously cached puzzle inputs, otherwise will
     # download them
